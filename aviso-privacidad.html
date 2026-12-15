@@ -7,58 +7,28 @@
 <title>Aviso de Privacidad | Dr. Ronny Kershenovich Sefchovich</title>
 <meta name="description" content="Aviso de privacidad del consultorio del Dr. Ronny Kershenovich Sefchovich, médico genetista en la Ciudad de México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Hallmark · checked: 2026-11-19 · genre: editorial (inferred)
- * floor: 0 FAIL · fixed: 3, 6a, 7a, 7b, 19, 26a, 26b, 28b, 33, 34, 38i, 38ii, 38iii, 48, 50, 62, 63, 67, F1, F3, F4, F6, F23 · structural: printed (8, 42, 58)
- * built: the project · redesign: polish · v2.0.0 */
-  :root {
-    --sky-soft: #90caf9;
-    --navy: #1a237e; --blue: #1565c0; --sky: #42a5f5;
-    --bg-light: #f4f7fb; --text: #0d1b4b; --gray: #56637f; --border: #dce3f0;
-      --font-body:    'DM Sans', sans-serif;
-    --font-display: 'Cormorant Garamond', serif;
-    --white: #fbfcff;
-    --white-a70: rgba(255,255,255,0.7);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { overflow-x:clip; }
-  body { font-family:var(--font-body); background:var(--bg-light); color:var(--text); line-height:1.7; }
-  header { background:var(--navy); padding:1rem max(1.5rem, calc((100% - 760px) / 2 + 1.5rem)); }
-  header a { color:var(--sky-soft); text-decoration:none; font-size:0.9rem; }
-  header a:active { opacity:0.6; }
-  main { max-width:760px; margin:0 auto; padding:3rem 1.5rem 4rem; }
-  h1 { font-family:var(--font-display); font-weight:300; font-size:clamp(2.2rem,5vw,3rem); color:var(--navy); line-height:1.15; margin-bottom:0.5rem; }
-  .updated { color:var(--gray); font-size:0.9rem; margin-bottom:2.5rem; }
-  h2 { font-family:var(--font-display); font-weight:400; font-size:1.6rem; color:var(--navy); margin:2.5rem 0 0.75rem; }
-  p, li { font-size:1.0625rem; }
-  p + p { margin-top:0.9rem; }
-  ul { padding-left:1.25rem; margin-top:0.5rem; }
-  li + li { margin-top:0.4rem; }
-  a { color:var(--blue); }
-  .box { background:var(--white); border-radius:4px; padding:1.25rem 1.5rem; margin-top:1rem; }
-  footer { text-align:center; color:var(--gray); font-size:0.85rem; padding:2rem 1.5rem 3rem; }
-
-  /* ── HALLMARK POLISH ── */
-  h1, h2, h3 { overflow-wrap:break-word; min-width:0; text-wrap:balance; }
-  :where(a, button, [tabindex]):focus-visible { outline:2px solid var(--blue); outline-offset:3px; transition:none; }
-  :where(nav, .hero, .especialidades, .resenas, footer, .page-header, header) :where(a, button):focus-visible { outline-color:var(--sky-soft); }
-  button:disabled { opacity:0.5; cursor:not-allowed; }
-  footer { color:var(--white-a70); }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header><a href="index.html">Regresar al sitio</a></header>
+<header class="cabeza">
+  <div class="marco">
+    <a class="marca" href="index.html"><img src="logo-helice.png" width="320" height="187" alt="">Dr. Ronny Kershenovich</a>
+    <a href="index.html">Regresar al sitio</a>
+  </div>
+</header>
 
-<main>
+<main class="documento">
   <h1>Aviso de privacidad</h1>
   <p class="updated">Última actualización: 23 de octubre de 2026</p>
 
   <p>Este aviso explica qué datos personales trato, para qué los uso y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
 
   <h2>Quién es responsable de tus datos</h2>
-  <div class="box">
+  <div>
     <p><strong>Dr. Ronny Kershenovich Sefchovich</strong>, médico genetista.<br>
     Cédula profesional 2792071, Cédula de especialidad 4110957.</p>
     <p>Consultorio 1B, planta baja, Edificio de Ginecología-Obstetricia y Pediatría, Centro Médico ABC Campus Santa Fe. Av. Carlos Graef Fernández 154, Col. Santa Fe, Cuajimalpa, C.P. 05348, Ciudad de México.</p>
@@ -107,7 +77,15 @@
   <p>Si cambio este aviso, publico la versión nueva en esta página con su fecha de actualización.</p>
 </main>
 
-<footer>Dr. Ronny Kershenovich Sefchovich, Médico Genetista, Cédula Prof. 2792071, Cédula Esp. 4110957</footer>
+<footer class="pie">
+  <div class="marco">
+    <img src="logo.jpg" width="720" height="535" loading="lazy" alt="Logo del Dr. Ronny Kershenovich Sefchovich, genetista">
+    <div>
+      <p>Dr. Ronny Kershenovich Sefchovich, médico genetista</p>
+      <p>Cédula Prof. 2792071<br>Cédula Esp. 4110957</p>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

@@ -7,1240 +7,336 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Genética Médica y Medicina Genómica | Dr. Ronny Kershenovich Sefchovich</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-/* Hallmark · checked: 2026-11-19 · genre: editorial (inferred)
- * floor: 0 FAIL · fixed: 3, 6a, 7a, 7b, 19, 26a, 26b, 28b, 33, 34, 38i, 38ii, 38iii, 48, 50, 62, 63, 67, F1, F3, F4, F6, F23 · structural: printed (8, 42, 58)
- * built: the project · redesign: polish · v2.0.0 */
- /* Hallmark · finish-review: subagent · 5 findings · 2 resolved (inglés visible en español; guiones y flechas decorativas) · 3 para el dueño: caricatura, estrellas y 10/10, insignia +20 */
- /* Hallmark · waive 24b · gap: 5px on the hamburger · las tres barras del menú quedan a 7px para que la ✕ gire en su centro */
- /* Hallmark · dismissed 29 · el doctor pidió la barra de vidrio estilo Apple; se vuelve sólida con reducir transparencia */
- /* Hallmark · dismissed 40 · cada sección pone su propio fondo; el color de body solo queda detrás del video de ADN */
- /* Hallmark · dismissed 49 · el botón del mapa cuenta también su gemelo en inglés oculto; se ven dos líneas cortas */
- /* Hallmark · answered F6 · no queda ningún número grande en pantalla; .esp-num ya no está en la página */
- /* Hallmark · waive 39b · a.esp-card 277px, btn-wa-big 73px, btn-doc-big 90px · la tarjeta ¿No ves tu caso aquí? es entera clicable y los botones grandes de contacto llevan dos líneas, WhatsApp y el teléfono */
- /* Hallmark · answered F19 · el peso 700 solo sale de strong en cédulas y datos de contacto, como énfasis de lectura */
- /* Hallmark · answered F15 · el espacio entre columnas sigue al contenido: biografía a 5rem, tarjetas a 2rem, contacto a 1.5rem */
-  :root {
-    --sky-soft: #90caf9;
-    --navy:      #1a237e;
-    --blue:      #1565c0;
-    --sky:       #42a5f5;
-    --bg-light:  #f4f7fb;
-    --white:     #f7f9ff;
-    --text:      #0d1b4b;
-    --gray:      #56637f;
-    --border:    #dce3f0;
-    --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-      --font-body:    'DM Sans', sans-serif;
-    --font-display: 'Cormorant Garamond', serif;
-    --black-a20: rgba(0,0,0,0.2);
-    --black-a35: rgba(0,0,0,0.35);
-    --black-a40: rgba(0,0,0,0.4);
-    --blue-a07: rgba(21,101,192,0.07);
-    --blue-a15: rgba(21,101,192,0.15);
-    --blue-a20: rgba(21,101,192,0.2);
-    --blue-a30: rgba(21,101,192,0.3);
-    --c-0d1340: #0d1340;
-    --c-0d1b6e: #0d1b6e;
-    --c-15803d: #15803d;
-    --c-166534: #166534;
-    --c-3a4a6b: #3a4a6b;
-    --c-64b5f6: #64b5f6;
-    --c-e9eef6: #e9eef6;
-    --ink-a80: rgba(13,27,75,0.8);
-    --navy-a82: rgba(26,35,126,0.82);
-    --navy-a85: rgba(26,35,126,0.85);
-    --navy-a97: rgba(26,35,126,0.97);
-    --navy-deep-a82: rgba(13,27,110,0.82);
-    --sky-a06: rgba(66,165,245,0.06);
-    --sky-a10: rgba(66,165,245,0.1);
-    --sky-a12: rgba(66,165,245,0.12);
-    --sky-a15: rgba(66,165,245,0.15);
-    --sky-a30: rgba(66,165,245,0.3);
-    --white-a04: rgba(255,255,255,0.04);
-    --white-a08: rgba(255,255,255,0.08);
-    --white-a10: rgba(255,255,255,0.1);
-    --white-a20: rgba(255,255,255,0.2);
-    --white-a25: rgba(255,255,255,0.25);
-    --white-a30: rgba(255,255,255,0.3);
-    --white-a40: rgba(255,255,255,0.4);
-    --white-a50: rgba(255,255,255,0.5);
-    --white-a55: rgba(255,255,255,0.55);
-    --white-a60: rgba(255,255,255,0.6);
-    --white-a70: rgba(255,255,255,0.7);
-    --white-a72: rgba(255,255,255,0.72);
-    --white-a75: rgba(255,255,255,0.75);
-    --white-a95: rgba(255,255,255,0.95);
-  }
-
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; overflow-x:clip; }
-  body { font-family:var(--font-body); background:var(--c-0d1340); color:var(--text); overflow-x:clip; }
-
-  /* ── DNA VIDEO GLOBAL BACKGROUND ── */
-  #dna-bg {
-    position:fixed; inset:0; z-index:0;
-    width:100%; height:100%; object-fit:cover;
-    opacity:0.07; pointer-events:none;
-  }
-
-  /* ── LANG SWITCHER ── */
-  /* solo un idioma a la vez: gana sobre las reglas que ponen display:block */
-  body:not(.en) .lang-en { display:none !important; }
-  body.en .lang-es { display:none !important; }
-
-  /* ── NAV ── */
-  nav {
-    position:fixed; top:0; left:0; right:0; z-index:200;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:0.8rem 3rem;
-    background:transparent;
-    backdrop-filter:blur(0px);
-    border-bottom:1px solid transparent;
-    transition:background 250ms ease, -webkit-backdrop-filter 250ms ease, backdrop-filter 250ms ease, border-color 250ms ease;
-  }
-  nav.scrolled {
-    background:var(--navy-a85);
-    -webkit-backdrop-filter:blur(20px) saturate(180%);
-    backdrop-filter:blur(20px) saturate(180%);
-    border-bottom:1px solid var(--white-a08);
-  }
-  .nav-logo { display:flex; align-items:center; gap:1rem; }
-  .nav-logo img {
-    height:72px;
-    border-radius:6px;
-    box-shadow: 0 0 0 2px var(--sky), 0 4px 16px var(--black-a35);
-    transition:box-shadow 200ms ease, transform 200ms var(--ease-out);
-  }
-  @media (hover:hover) and (pointer:fine) {
-    .nav-logo img:hover { box-shadow:0 0 0 2px var(--sky-soft), 0 6px 20px var(--black-a40); }
-  }
-  .nav-brand {
-    font-family:var(--font-display);
-    color:var(--white-a95);
-    letter-spacing:0.03em; line-height:1.35;
-  }
-  .nav-brand-name {
-    display:block;
-    font-size:1rem;
-    font-weight:400;
-    color:var(--white);
-    letter-spacing:0.03em;
-  }
-  .nav-brand-sub {
-    display:block;
-    font-size:0.65rem;
-    font-weight:300;
-    color:var(--sky);
-    margin-top:0.1rem;
-  }
-  .nav-links { display:flex; gap:1.4rem; list-style:none; align-items:center; }
-  .nav-links a {
-    color:var(--white-a70); text-decoration:none;
-    font-size:0.72rem;
-    transition:color 200ms ease; white-space:nowrap;
-  }
-  @media (hover:hover) and (pointer:fine) { .nav-links a:hover { color:var(--sky); } }
-  .nav-cta {
-    background:var(--sky) !important; color:var(--navy) !important;
-    padding:0.5rem 1.3rem; border-radius:2px; font-weight:500 !important;
-  }
-  @media (hover:hover) and (pointer:fine) { .nav-cta:hover { background:var(--blue) !important; color:var(--white) !important; } }
-  .lang-btn {
-    background:var(--white-a10); border:1px solid var(--white-a25);
-    color:var(--white); padding:0.4rem 0.9rem; border-radius:2px; cursor:pointer;
-    font-size:0.75rem; font-family:var(--font-body);
-  }
-  @media (hover:hover) and (pointer:fine) { .lang-btn:hover { background:var(--white-a20); } }
-
-  /* ── HERO ── */
-  .hero {
-    min-height:100svh; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
-    background:linear-gradient(135deg, var(--navy-a82) 0%, var(--navy-deep-a82) 100%);
-    padding-top:80px; position:relative; overflow:hidden;
-  }
-  .hero::after {
-    content:''; position:absolute; top:-20%; right:-5%;
-    width:55vw; height:55vw; border-radius:50%;
-    background:radial-gradient(circle, var(--sky-a12) 0%, transparent 70%);
-    pointer-events:none; z-index:1;
-  }
-
-  /* ── SLIDER ── */
-  .slider-section {
-    background:var(--bg-light);
-    padding:2.5rem 0;
-    border-bottom:1px solid var(--border);
-    overflow:hidden;
-  }
-  .slider-label {
-    text-align:center;
-    font-size:0.67rem;
-    color:var(--gray); margin-bottom:1.6rem;
-  }
-  .slider-track-wrap { position:relative; }
-  .slider-track {
-    display:flex; gap:3.5rem; width:max-content;
-    animation:slide-left 28s linear infinite;
-  }
-  @media (hover:hover) and (pointer:fine) { .slider-track:hover { animation-play-state:paused; } }
-  .slider-item {
-    display:flex; align-items:center; gap:0.55rem;
-    white-space:nowrap; font-size:0.8rem; font-weight:500;
-    color:var(--navy); opacity:0.55; transition:opacity 200ms ease;
-    letter-spacing:0.03em;
-  }
-  @media (hover:hover) and (pointer:fine) { .slider-item:hover { opacity:1; } }
-  .slider-item .si-dot {
-    width:6px; height:6px; border-radius:50%;
-    background:var(--sky); flex-shrink:0;
-  }
-  /* fade edges */
-  .slider-track-wrap::before,
-  .slider-track-wrap::after {
-    content:''; position:absolute; top:0; bottom:0; width:8rem; z-index:2;
-    pointer-events:none;
-  }
-  .slider-track-wrap::before { left:0; background:linear-gradient(to right, var(--white), transparent); }
-  .slider-track-wrap::after  { right:0; background:linear-gradient(to left,  var(--white), transparent); }
-  @keyframes slide-left {
-    from { transform:translateX(0); }
-    to   { transform:translateX(-50%); }
-  }
-  .hero-left {
-    display:flex; flex-direction:column; justify-content:center;
-    padding:5rem 4rem; position:relative; z-index:2;
-  }
-  .hero-eyebrow {
-    font-size:0.7rem;
-    color:var(--sky); margin-bottom:1.5rem;
-    display:flex; align-items:center; gap:0.8rem;
-    animation:fadeUp 400ms var(--ease-out) 0ms both;
-  }
-  .hero-title {
-    font-family:var(--font-display);
-    font-size:clamp(2.8rem,4.5vw,4.5rem);
-    font-weight:300; color:var(--white); line-height:1.1;
-    margin-bottom:0.6rem;
-    animation:fadeUp 400ms var(--ease-out) 50ms both;
-  }
-  .hero-subtitle {
-    font-family:var(--font-display);
-    font-size:1.2rem; color:var(--white-a70);
-    font-weight:300; letter-spacing:0.06em; margin-bottom:2.5rem;
-    animation:fadeUp 400ms var(--ease-out) 100ms both;
-  }
-  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 400ms var(--ease-out) 150ms both; }
-  .btn-wa {
-    background:var(--c-15803d); color:var(--white); padding:0.85rem 1.8rem;
-    text-decoration:none; font-size:0.85rem; font-weight:500;
-    border-radius:2px; display:flex; align-items:center; gap:0.5rem;
-  }
-  @media (hover:hover) and (pointer:fine) { .btn-wa:hover { background:var(--c-166534); transform:translateY(-2px); } }
-  .btn-doc {
-    background:var(--sky); color:var(--navy); padding:0.85rem 1.8rem;
-    text-decoration:none; font-size:0.85rem; font-weight:500;
-    border-radius:2px;
-  }
-  @media (hover:hover) and (pointer:fine) { .btn-doc:hover { background:var(--c-64b5f6); transform:translateY(-2px); } }
-  .hero-right {
-    display:flex; align-items:center; justify-content:center;
-    padding:5rem 4rem; position:relative; z-index:2;
-  }
-  .hero-photo-wrap {
-    position:relative; animation:fadeUp 500ms var(--ease-out) 100ms both;
-  }
-  .hero-photo-wrap::before {
-    content:''; position:absolute;
-    inset:-8px; border:1px solid var(--sky-a30); border-radius:2px;
-  }
-  .hero-photo {
-    width:100%; max-width:420px; border-radius:2px;
-    display:block; object-fit:cover;
-    box-shadow:0 24px 64px var(--black-a40);
-  }
-  .hero-badge {
-    position:absolute; bottom:-1.5rem; left:-1.5rem;
-    background:var(--sky); color:var(--navy);
-    padding:1rem 1.5rem; border-radius:2px;
-    font-weight:500; font-size:0.82rem; line-height:1.4;
-    box-shadow:0 8px 24px var(--black-a20);
-  }
-  .hero-badge strong { display:block; font-size:1.4rem; font-weight:300;
-    font-family:var(--font-display); }
-
-  /* ── SECTIONS COMMON ── */
-  section { padding:6rem 0; }
-  .container { max-width:1200px; margin:0 auto; padding:0 4rem; }
-  .section-tag {
-    font-size:0.68rem;
-    color:var(--blue); margin-bottom:0.8rem;
-    display:flex; align-items:center; gap:0.7rem;
-  }
-  .section-title {
-    font-family:var(--font-display);
-    font-size:clamp(2rem,3vw,2.8rem); font-weight:300;
-    color:var(--navy); line-height:1.2; margin-bottom:1.5rem;
-  }
-
-  /* ── SOBRE EL DR ── */
-  .sobre { background:var(--bg-light); }
-  .sobre-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr); gap:5rem; align-items:start; }
-  .sobre-left { position:sticky; top:100px; }
-  .ilustracion { width:100%; max-width:340px; border-radius:4px; margin-top:2rem; }
-  .cedulas {
-    margin-top:2rem; padding:1.5rem;
-    background:var(--white-a60); border:1px solid var(--border);
-    border-radius:4px;
-  }
-  .cedulas h3 {
-    font-size:0.68rem;
-    color:var(--blue); margin-bottom:1rem;
-  }
-  .cedula-item { font-size:0.82rem; color:var(--text); margin-bottom:0.5rem; line-height:1.5; }
-  .cedula-item span { color:var(--gray); display:block; font-size:0.78rem; }
-  .formacion { margin-top:2rem; }
-  .form-item {
-    display:flex; gap:1rem; align-items:flex-start;
-    padding:1.1rem 0; border-bottom:1px solid var(--border);
-  }
-  .form-item:last-child { border-bottom:none; }
-  .form-icon {
-    width:34px; height:34px; background:var(--navy);
-    border-radius:2px; display:flex; align-items:center; justify-content:center;
-    color:var(--sky); font-size:0.9rem; flex-shrink:0;
-  }
-  .form-text strong { display:block; font-size:0.84rem; color:var(--navy); margin-bottom:0.2rem; }
-  .form-text span { font-size:0.78rem; color:var(--gray); }
-  .sobre-right p {
-    color:var(--c-3a4a6b); line-height:1.9; font-size:0.97rem; margin-bottom:1.4rem;
-  }
-  .tags { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem; }
-  .tag {
-    background:var(--blue-a07); color:var(--blue);
-    border:1px solid var(--blue-a20);
-    padding:0.35rem 0.9rem; border-radius:2px; font-size:0.76rem;
-  }
-
-  /* ── ESPECIALIDADES ── */
-  .especialidades { background:var(--navy-a82); }
-  .especialidades .section-tag { color:var(--sky); }
-  .especialidades .section-title { color:var(--white); }
-  .esp-intro { color:var(--white-a55); font-size:0.95rem; line-height:1.8; max-width:560px; margin-bottom:3.5rem; }
-  .esp-grid { display:grid; grid-template-columns:repeat(4,minmax(0, 1fr)); gap:1px; background:var(--sky-a10); }
-  .esp-card {
-    background:var(--ink-a80); padding:2rem 1.8rem;
-    transition:background 200ms ease; position:relative; overflow:hidden;
-  }
-  .esp-card::after {
-    content:''; position:absolute; bottom:0; left:0; right:0;
-    height:2px; background:var(--sky);
-    transform:scaleX(0); transition:transform 300ms var(--ease-out); transform-origin:left;
-  }
-  @media (hover:hover) and (pointer:fine) { .esp-card:hover { background:var(--blue-a15); } }
-  @media (hover:hover) and (pointer:fine) { .esp-card:hover::after { transform:scaleX(1); } }
-  .esp-num {
-    font-family:var(--font-display); font-size:2.5rem;
-    color:var(--sky-a12); font-weight:300; line-height:1; margin-bottom:0.8rem;
-  }
-  .esp-card h3 {
-    font-family:var(--font-display); font-size:1.15rem;
-    font-weight:400; color:var(--white); line-height:1.3; margin-bottom:0.6rem;
-  }
-  .esp-card p { font-size:0.8rem; color:var(--white-a72); line-height:1.7; }
-  .esp-cta { display:flex; flex-direction:column; justify-content:center; text-decoration:none; background:var(--blue-a30); -webkit-tap-highlight-color:transparent; }
-  .esp-cta-link { margin-top:1rem; font-size:0.9rem; font-weight:500; color:var(--sky); }
-  .esp-cta:active { opacity:0.85; }
-
-  /* ── TRAYECTORIA ── */
-  .trayectoria { background:var(--bg-light); }
-  .tray-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:5rem; }
-  .timeline { position:relative; padding-left:1.5rem; }
-  .timeline::before {
-    content:''; position:absolute; left:0; top:0; bottom:0;
-    width:1px; background:var(--border);
-  }
-  .tl-item { position:relative; padding-bottom:2.5rem; padding-left:2rem; }
-  .tl-item::before {
-    content:''; position:absolute; left:-0.32rem; top:0.4rem;
-    width:9px; height:9px; border-radius:50%;
-    background:var(--sky); border:2px solid var(--bg-light);
-  }
-  .tl-role { font-size:0.88rem; font-weight:500; color:var(--navy); margin-bottom:0.2rem; }
-  .tl-where { font-size:0.8rem; color:var(--gray); }
-  .memb-list { margin-top:1rem; }
-  .memb-item {
-    display:flex; align-items:flex-start; gap:0.7rem;
-    padding:0.75rem 0; border-bottom:1px solid var(--border);
-    font-size:0.85rem; color:var(--c-3a4a6b);
-  }
-
-  /* ── HORARIOS ── */
-  .horarios { background:var(--white); }
-  .hor-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:2rem; margin-top:2.5rem; }
-  .hor-card {
-    border:1px solid var(--border); border-radius:2px; overflow:hidden;
-  }
-  .hor-card-head {
-    background:var(--navy); color:var(--white);
-    padding:1.2rem 1.5rem; font-size:0.78rem;
-  }
-  .hor-card-head span { display:block; font-size:0.68rem; color:var(--white-a50); margin-top:0.2rem; }
-  .hor-table { width:100%; border-collapse:collapse; }
-  .hor-table td { padding:0.8rem 1.5rem; font-size:0.85rem; border-bottom:1px solid var(--border); }
-  .hor-table tr:last-child td { border-bottom:none; }
-  .hor-table td:first-child { font-weight:500; color:var(--navy); }
-  .hor-table td:last-child { color:var(--gray); text-align:right; }
-  .precio-card {
-    background:linear-gradient(135deg,var(--navy),var(--c-0d1b6e));
-    color:var(--white); padding:2.5rem; border-radius:2px;
-    display:flex; flex-direction:column; justify-content:center;
-    text-align:center;
-  }
-  .precio-card .precio-label { font-size:0.72rem; color:var(--white-a50); margin-bottom:0.8rem; }
-  .precio-card .precio-num {
-    font-family:var(--font-display); font-size:3.5rem;
-    color:var(--sky); font-weight:300; line-height:1;
-  }
-  .precio-card .precio-moneda { font-size:0.9rem; color:var(--white-a60); margin-top:0.4rem; }
-  .precio-card .precio-note { font-size:0.78rem; color:var(--white-a40); margin-top:1rem; }
-  .hor-note {
-    margin-top:1.5rem; font-size:0.8rem; color:var(--gray);
-    border-left:2px solid var(--sky); padding-left:1rem;
-  }
-
-  /* ── RESEÑAS ── */
-  .resenas { background:var(--navy-a82); }
-  .resenas .section-tag { color:var(--sky); }
-  .resenas .section-title { color:var(--white); }
-  .rev-grid { display:grid; grid-template-columns:repeat(3,minmax(0, 1fr)); gap:1.5rem; margin-top:2.5rem; }
-  .rev-card {
-    background:var(--white-a04); border:1px solid var(--white-a08);
-    padding:2rem; border-radius:2px; transition:border-color 200ms ease;
-  }
-  @media (hover:hover) and (pointer:fine) { .rev-card:hover { border-color:var(--sky-a30); } }
-  .rev-stars { color:var(--sky); font-size:0.85rem; margin-bottom:1rem; }
-  .rev-text {
-    font-family:var(--font-display); font-size:1.05rem;
-    font-style:italic; color:var(--white-a75);
-    line-height:1.7; margin-bottom:1.5rem;
-  }
-  .rev-author { font-size:0.73rem; color:var(--white-a30); }
-  .rev-source { font-size:0.7rem; color:var(--sky); margin-top:0.2rem; }
-  .rating-row {
-    display:flex; align-items:center; gap:3rem; margin-top:2.5rem;
-    padding:2rem 2.5rem; background:var(--sky-a06);
-    border:1px solid var(--sky-a15);
-  }
-  .rating-big { font-family:var(--font-display); font-size:4rem; color:var(--sky); font-weight:300; line-height:1; }
-  .rating-details strong { display:block; color:var(--white); font-size:0.9rem; }
-  .rating-details span { font-size:0.78rem; color:var(--white-a40); }
-
-  /* ── CONTACTO ── */
-  .contacto { background:var(--bg-light); }
-  .contact-grid { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:5rem; align-items:start; }
-  .contact-actions { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
-  .btn-wa-big {
-    display:flex; align-items:center; gap:1rem;
-    background:var(--c-15803d); color:var(--white); padding:1.2rem 2rem;
-    text-decoration:none; border-radius:2px; font-size:0.9rem; font-weight:500;
-  }
-  @media (hover:hover) and (pointer:fine) { .btn-wa-big:hover { background:var(--c-166534); transform:translateY(-2px); } }
-  .btn-wa-big .btn-icon { font-size:1.4rem; }
-  .btn-doc-big {
-    display:flex; align-items:center; gap:1rem;
-    background:var(--blue); color:var(--white); padding:1.2rem 2rem;
-    text-decoration:none; border-radius:2px; font-size:0.9rem; font-weight:500;
-  }
-  @media (hover:hover) and (pointer:fine) { .btn-doc-big:hover { background:var(--navy); transform:translateY(-2px); } }
-  .btn-doc-big .btn-icon { font-size:1.4rem; }
-  .btn-sub { font-size:0.75rem; color:var(--white-a70); display:block; }
-  .contact-info { margin-top:2.5rem; }
-  .ci-item { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.8rem; }
-  .ci-icon {
-    width:38px; height:38px; background:var(--navy);
-    display:flex; align-items:center; justify-content:center;
-    color:var(--sky); font-size:1rem; flex-shrink:0; border-radius:2px;
-  }
-  .ci-label { font-size:0.68rem; color:var(--gray); margin-bottom:0.25rem; }
-  .ci-value { font-size:0.88rem; color:var(--text); line-height:1.5; }
-  .mapa-wrap {
-    margin-top:2rem; border:1px solid var(--border); border-radius:2px; overflow:hidden;
-  }
-  .mapa-wrap iframe { width:100%; height:280px; border:none; display:block; }
-  .mapa-load {
-    width:100%; height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem;
-    background:var(--bg-light); border:none; cursor:pointer; font-family:var(--font-body); color:var(--navy);
-    -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background-color 200ms ease;
-  }
-  .mapa-title { font-size:1rem; font-weight:500; }
-  .mapa-note { font-size:0.85rem; color:var(--gray); }
-  .mapa-load:active { background:var(--border); }
-  @media (hover:hover) and (pointer:fine) { .mapa-load:hover { background:var(--c-e9eef6); } }
-
-  /* ── FOOTER ── */
-  footer {
-    background:var(--navy); padding:2.5rem 0;
-    border-top:1px solid var(--sky-a10);
-  }
-  .footer-inner { display:flex; justify-content:space-between; align-items:center; }
-  .footer-brand { font-family:var(--font-display); font-size:0.95rem; color:var(--white-a70); }
-  .footer-copy { font-size:0.75rem; color:var(--white-a60); }
-  .footer-cedulas { font-size:0.72rem; color:var(--white-a60); text-align:right; line-height:1.6; }
-  .footer-legal { margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--white-a10); font-size:0.8rem; color:var(--white-a60); text-align:center; line-height:1.6; }
-  .footer-legal a { color:var(--sky-soft); }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(12px); }
-    to   { opacity:1; transform:translateY(0); }
-  }
-
-  /* ── HAMBURGER ── */
-  .hamburger {
-    display:none; flex-direction:column; gap:5px;
-    background:none; border:none; cursor:pointer; padding:4px; z-index:300;
-  }
-  .hamburger span {
-    display:block; width:24px; height:2px;
-    background:var(--white); border-radius:2px;
-    transition:transform 260ms var(--ease-drawer), opacity 180ms ease-out;
-  }
-  /* ☰ → ✕ (7px = barra de 2px + espacio de 5px) */
-  .js .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
-  .js .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0.2); }
-  .js .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width:960px) {
-    nav { padding:1rem 1.5rem; }
-    .hamburger { display:flex; }
-    .nav-links {
-      display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--navy-a97); backdrop-filter:blur(16px); padding:1.2rem 1.5rem; gap:0.5rem; border-top:1px solid var(--sky-a15);
-    }
-    .js .nav-links {
-      /* cerrado: enrollado contra la barra */
-      opacity:0; visibility:hidden; pointer-events:none;
-      clip-path:inset(0 0 100% 0); transform:translateY(-6px);
-      transition:clip-path 200ms var(--ease-drawer), transform 200ms var(--ease-drawer), opacity 150ms ease-out, visibility 0s 200ms;
-    }
-    .js .nav-links.open {
-      opacity:1; visibility:visible; pointer-events:auto;
-      clip-path:inset(0 0 0 0); transform:none;
-      transition:clip-path 260ms var(--ease-drawer), transform 260ms var(--ease-drawer), opacity 180ms ease-out, visibility 0s;
-    }
-    .nav-links li { width:100%; }
-    .nav-links a { display:block; padding:0.6rem 0; font-size:0.85rem; border-bottom:1px solid var(--sky-a10); }
-    .nav-links .nav-cta { display:inline-block; margin-top:0.5rem; border-bottom:none; }
-    .nav-links .lang-btn { margin-top:0.5rem; }
-    .hero { grid-template-columns:minmax(0, 1fr); }
-    .hero-left { padding:5rem 2rem 2rem; }
-    .hero-right { padding:2rem; }
-    .container { padding:0 1.5rem; }
-    .sobre-grid, .tray-grid, .contact-grid { grid-template-columns:minmax(0, 1fr); gap:2.5rem; }
-    .sobre-left { position:static; }
-    .esp-grid { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }
-    .hor-grid { grid-template-columns:minmax(0, 1fr); }
-    .rev-grid { grid-template-columns:minmax(0, 1fr); }
-    .footer-inner { flex-direction:column; gap:1rem; text-align:center; }
-    .footer-cedulas { text-align:center; }
-  }
-  @media (max-width:600px) {
-    .esp-grid { grid-template-columns:minmax(0, 1fr); }
-    .esp-card { padding:1.6rem 1.5rem; }
-  }
-
-  /* ── PRESS FEEDBACK ── */
-  .btn-wa, .btn-doc, .btn-wa-big, .btn-doc-big, .nav-cta, .lang-btn, .hamburger {
-    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-  }
-  /* al soltar: regresa en 160ms (antes heredaba "all 0.3s" o no tenía transición) */
-  .btn-wa, .btn-doc, .btn-wa-big, .btn-doc-big, .nav-links a.nav-cta, .lang-btn {
-    transition:transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
-  }
-  .btn-wa:active, .btn-doc:active, .btn-wa-big:active, .btn-doc-big:active,
-  .nav-cta:active, .lang-btn:active {
-    transform:scale(0.97);
-    transition:transform 100ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
-  }
-  .hamburger { transition:transform 160ms var(--ease-out), opacity 160ms var(--ease-out); }
-  .hamburger:active {
-    transform:scale(0.95); opacity:0.7;
-    transition:transform 100ms var(--ease-out), opacity 100ms;
-  }
-
-  /* ── MOBILE MENU · REDUCED MOTION ── */
-  @media (max-width:960px) and (prefers-reduced-motion:reduce) {
-    .js .nav-links { clip-path:none; transform:none; transition:opacity 150ms ease, visibility 0s 150ms; }
-    .js .nav-links.open { clip-path:none; transform:none; transition:opacity 150ms ease, visibility 0s; }
-    .hamburger span { transition:none; }
-  }
-
-  /* ── REDUCED MOTION ── */
-  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-  @media (prefers-reduced-motion:reduce) {
-    html { scroll-behavior:auto; }
-    .slider-track { animation:none; }
-    .hero-eyebrow, .hero-title, .hero-subtitle, .hero-actions, .hero-photo-wrap { animation-name:fadeIn; }
-    .btn-wa:hover:not(:active), .btn-doc:hover:not(:active),
-    .btn-wa-big:hover:not(:active), .btn-doc-big:hover:not(:active) { transform:none; }
-  }
-
-  /* ── REDUCED TRANSPARENCY ── */
-  @media (prefers-reduced-transparency:reduce) {
-    nav.scrolled { background:var(--navy-a97); -webkit-backdrop-filter:none; backdrop-filter:none; }
-  }
-
-  /* ── LEGIBILIDAD: tamaños mínimos (impeccable / taste-skill) ── */
-  .nav-brand-sub, .slider-label, .section-tag, .cedulas h3, .hor-card-head span,
-  .precio-card .precio-label, .ci-label { font-size:0.75rem; }
-  .sobre-right p { font-size:1.0625rem; }
-  .esp-intro { font-size:1.05rem; }
-  .esp-card p, .hor-note { font-size:0.95rem; }
-  .cedula-item, .form-text strong, .tl-role, .ci-value, .hor-table td { font-size:0.95rem; }
-  .cedula-item span, .form-text span, .tl-where, .memb-item, .rating-details span { font-size:0.875rem; }
-  .tag, .rev-author, .rev-source, .footer-copy, .footer-cedulas, .btn-sub { font-size:0.8rem; }
-  h3.section-tag { font-weight:500; }
-  .nav-brand-sub { color:var(--sky-soft); }
-
-  /* ── HALLMARK POLISH ── */
-  .hero { padding-inline:max(0px, calc((100% - 1200px) / 2)); }
-  @media (min-width:961px) { nav { padding-inline:max(3rem, calc((100% - 1200px) / 2 + 4rem)); } }
-  h1, h2, h3 { overflow-wrap:break-word; min-width:0; text-wrap:balance; }
-  :where(a, button, [tabindex]):focus-visible { outline:2px solid var(--blue); outline-offset:3px; transition:none; }
-  :where(nav, .hero, .especialidades, .resenas, footer, .page-header, header) :where(a, button):focus-visible { outline-color:var(--sky-soft); }
-  button:disabled { opacity:0.5; cursor:not-allowed; }
-  footer { color:var(--white-a70); }
-  .nav-links a, .lang-btn { font-size:0.85rem; }
-  .nav-brand-sub, .slider-label, .section-tag, .cedulas h3, .hor-card-head, .hor-card-head span,
-  .precio-card .precio-label, .ci-label, .rev-author { font-size:0.85rem; }
-  .esp-num, .precio-card .precio-num, .rating-big { font-variant-numeric:tabular-nums; }
-  .btn-doc { background:transparent; color:var(--sky-soft); box-shadow:inset 0 0 0 1px var(--sky); }
-  @media (hover:hover) and (pointer:fine) { .btn-doc:hover { background:var(--sky-a15); } }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="saltar" href="#contenido"><span class="lang-es">Ir al contenido</span><span class="lang-en">Skip to content</span></a>
 
-<video id="dna-bg" autoplay loop muted playsinline poster="dna-poster.jpg">
-  <source src="dna-small.mp4" type="video/mp4">
-</video>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <img src="WhatsApp%20Image%202026-04-03%20at%2014.50.36.jpeg" alt="Logo Dr. Kershenovich">
-    <div class="nav-brand">
-      <span class="nav-brand-name">Dr. Ronny Kershenovich Sefchovich</span>
-      <span class="nav-brand-sub"><span class="lang-es">Médico Genetista, CDMX</span><span class="lang-en">Medical Geneticist, CDMX</span></span>
-    </div>
+<header class="cabeza">
+  <div class="marco">
+    <a class="marca" href="#inicio"><img src="logo-helice.png" width="320" height="187" alt="">Dr. Ronny Kershenovich</a>
+    <button type="button" class="abrir" aria-expanded="false" aria-controls="menu"><span class="lang-es">Menú</span><span class="lang-en">Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#sobre"><span class="lang-es">Sobre mí</span><span class="lang-en">About me</span></a>
+      <a href="#especialidades"><span class="lang-es">Especialidades</span><span class="lang-en">Specialties</span></a>
+      <a href="#trayectoria"><span class="lang-es">Trayectoria</span><span class="lang-en">Career</span></a>
+      <a href="#horarios"><span class="lang-es">Horarios</span><span class="lang-en">Schedule</span></a>
+      <a href="prensa.html"><span class="lang-es">En los medios</span><span class="lang-en">In the media</span></a>
+      <a href="#contacto" class="agenda"><span class="lang-es">Agenda tu consulta</span><span class="lang-en">Book your appointment</span></a>
+      <button type="button" class="idioma"><span class="lang-es" lang="en">English</span><span class="lang-en" lang="es">Español</span></button>
+    </nav>
   </div>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links">
-    <li><a href="#sobre"><span class="lang-es">Sobre mí</span><span class="lang-en">About me</span></a></li>
-    <li><a href="#especialidades"><span class="lang-es">Especialidades</span><span class="lang-en">Specialties</span></a></li>
-    <li><a href="#trayectoria"><span class="lang-es">Trayectoria</span><span class="lang-en">Career</span></a></li>
-    <li><a href="#horarios"><span class="lang-es">Horarios</span><span class="lang-en">Schedule</span></a></li>
-    <li><a href="prensa.html"><span class="lang-es">En los Medios</span><span class="lang-en">In the Media</span></a></li>
-    <li><a href="#contacto" class="nav-cta"><span class="lang-es">Agenda tu consulta</span><span class="lang-en">Book your appointment</span></a></li>
-    <li><button class="lang-btn" onclick="toggleLang()"><span class="lang-es" lang="en">English</span><span class="lang-en" lang="es">Español</span></button></li>
-  </ul>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="hero-left">
-    <h1 class="hero-title">
-      Dr. Ronny<br>Kershenovich<br>Sefchovich
-    </h1>
-    <p class="hero-subtitle">
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="marco portada" id="inicio">
+  <div class="portada-texto">
+    <h1>Dr. Ronny<br>Kershenovich<br>Sefchovich</h1>
+    <p>
       <span class="lang-es">Médico genetista en Ciudad de México, con más de 20 años de experiencia.</span>
       <span class="lang-en">Medical geneticist in Mexico City, with 20+ years of experience.</span>
     </p>
-    <div class="hero-actions">
-      <a href="https://wa.me/525522712594" class="btn-wa" target="_blank" rel="noopener noreferrer">
-        <img src="WhatsApp.svg.png" alt="WhatsApp" style="height:20px;width:20px;object-fit:contain;">
-        <span class="lang-es">WhatsApp</span>
-        <span class="lang-en">WhatsApp</span>
-      </a>
-      <a href="https://www.doctoralia.com.mx/ronny-kershenovich-sefchovich/genetista/cuajimalpa-de-morelos" class="btn-doc" target="_blank" rel="noopener noreferrer">
-        <span class="lang-es">Agenda en Doctoralia</span>
-        <span class="lang-en">Book on Doctoralia</span>
-      </a>
+    <div class="acciones">
+      <a class="boton" href="https://wa.me/525522712594" target="_blank" rel="noopener noreferrer"><span class="lang-es">Agenda por WhatsApp</span><span class="lang-en">Book on WhatsApp</span></a>
+      <a class="boton claro" href="https://www.doctoralia.com.mx/ronny-kershenovich-sefchovich/genetista/cuajimalpa-de-morelos" target="_blank" rel="noopener noreferrer"><span class="lang-es">Agenda en Doctoralia</span><span class="lang-en">Book on Doctoralia</span></a>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-photo-wrap">
-      <img src="foto1.jpeg" alt="Dr. Ronny Kershenovich Sefchovich" class="hero-photo">
-      <div class="hero-badge">
-        <strong>+20</strong>
-        <span class="lang-es">años de experiencia</span>
-        <span class="lang-en">years of experience</span>
-      </div>
+  <picture>
+    <source srcset="fotoprof1.avif" type="image/avif">
+    <img src="fotoprof1.jpg" width="600" height="900" fetchpriority="high" alt="El Dr. Ronny Kershenovich con bata blanca y los brazos cruzados, en un laboratorio.">
+  </picture>
+</section>
+
+<!-- HORARIOS -->
+<section class="horarios" id="horarios">
+  <div class="marco">
+    <div>
+      <h2><span class="lang-es">Horarios de consulta</span><span class="lang-en">Consultation schedule</span></h2>
+      <p class="nota">
+        <span class="lang-es">Última consulta presencial a las 8:00 pm. Para agendar, comunícate por WhatsApp o a través de Doctoralia.</span>
+        <span class="lang-en">Last in-person appointment at 8:00 pm. To book, message me on WhatsApp or use Doctoralia.</span>
+      </p>
+    </div>
+    <div>
+      <h3><span class="lang-es">Presencial</span><span class="lang-en">In person</span></h3>
+      <p><span class="lang-es">Centro Médico ABC, Santa Fe</span><span class="lang-en">Centro Médico ABC, Santa Fe</span></p>
+      <table>
+        <tr><th scope="row"><span class="lang-es">Miércoles</span><span class="lang-en">Wednesday</span></th><td><span class="lang-es">4:00 a 8:00 pm</span><span class="lang-en">4:00 to 8:00 pm</span></td></tr>
+        <tr><th scope="row"><span class="lang-es">Jueves</span><span class="lang-en">Thursday</span></th><td><span class="lang-es">4:00 a 8:00 pm</span><span class="lang-en">4:00 to 8:00 pm</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h3><span class="lang-es">En línea</span><span class="lang-en">Online</span></h3>
+      <p><span class="lang-es">Telemedicina por videollamada</span><span class="lang-en">Telemedicine by video call</span></p>
+      <table>
+        <tr><th scope="row"><span class="lang-es">Lunes</span><span class="lang-en">Monday</span></th><td><span class="lang-es">4:00 a 7:00 pm</span><span class="lang-en">4:00 to 7:00 pm</span></td></tr>
+        <tr><th scope="row"><span class="lang-es">Martes</span><span class="lang-en">Tuesday</span></th><td><span class="lang-es">4:00 a 7:00 pm</span><span class="lang-en">4:00 to 7:00 pm</span></td></tr>
+        <tr><th scope="row"><span class="lang-es">Viernes</span><span class="lang-en">Friday</span></th><td><span class="lang-es">6:00 a 8:00 pm</span><span class="lang-en">6:00 to 8:00 pm</span></td></tr>
+        <tr><th scope="row"><span class="lang-es">Sábado</span><span class="lang-en">Saturday</span></th><td><span class="lang-es">9:00 a 11:00 am</span><span class="lang-en">9:00 to 11:00 am</span></td></tr>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- SLIDER INSTITUCIONES -->
-<div class="slider-section">
-  <p class="slider-label lang-es">Afiliaciones e instituciones</p>
-  <p class="slider-label lang-en">Affiliations & institutions</p>
-  <div class="slider-track-wrap">
-    <div class="slider-track">
-      <span class="slider-item"><span class="si-dot"></span>Géntodos</span>
-      <span class="slider-item"><span class="si-dot"></span>Centro Médico ABC</span>
-      <span class="slider-item"><span class="si-dot"></span>UNAM</span>
-      <span class="slider-item"><span class="si-dot"></span>ACMG</span>
-      <span class="slider-item"><span class="si-dot"></span>ASHG</span>
-      <span class="slider-item"><span class="si-dot"></span>ESHG</span>
-      <span class="slider-item"><span class="si-dot"></span>ASRM</span>
-      <span class="slider-item"><span class="si-dot"></span>Ehlers-Danlos Society</span>
-      <span class="slider-item"><span class="si-dot"></span>American Porphyria Foundation</span>
-      <span class="slider-item"><span class="si-dot"></span>Hospital General de México</span>
-      <span class="slider-item"><span class="si-dot"></span>Face2Gene</span>
-      <span class="slider-item"><span class="si-dot"></span>Federación Mexicana de Enfermedades Raras</span>
-      <!-- duplicate for seamless loop -->
-      <span class="slider-item"><span class="si-dot"></span>Géntodos</span>
-      <span class="slider-item"><span class="si-dot"></span>Centro Médico ABC</span>
-      <span class="slider-item"><span class="si-dot"></span>UNAM</span>
-      <span class="slider-item"><span class="si-dot"></span>ACMG</span>
-      <span class="slider-item"><span class="si-dot"></span>ASHG</span>
-      <span class="slider-item"><span class="si-dot"></span>ESHG</span>
-      <span class="slider-item"><span class="si-dot"></span>ASRM</span>
-      <span class="slider-item"><span class="si-dot"></span>Ehlers-Danlos Society</span>
-      <span class="slider-item"><span class="si-dot"></span>American Porphyria Foundation</span>
-      <span class="slider-item"><span class="si-dot"></span>Hospital General de México</span>
-      <span class="slider-item"><span class="si-dot"></span>Face2Gene</span>
-      <span class="slider-item"><span class="si-dot"></span>Federación Mexicana de Enfermedades Raras</span>
+<!-- SOBRE MÍ -->
+<section class="marco sobre" id="sobre">
+  <div>
+    <h2><span class="lang-es">Sobre mí</span><span class="lang-en">About me</span></h2>
+    <div class="lang-es">
+      <p class="entrada">Soy médico genetista y llevo más de veinte años dedicado a la práctica clínica. Me formé como médico cirujano en la Universidad Anáhuac del Norte e hice mi especialidad en Genética Médica en el Hospital General de México, con aval de la UNAM.</p>
+      <p>Acompaño a pacientes y familias en todas las etapas de la vida: desde el diagnóstico prenatal y las enfermedades genéticas en recién nacidos y niños, hasta la oncogenética, las enfermedades del tejido conectivo y las enfermedades raras. En todos estos casos, un diagnóstico preciso importa tanto como escucharte y que entiendas cada paso.</p>
+      <p>Actualmente soy Director Médico de Géntodos, un laboratorio mexicano de estudios genómicos y genéticos. También soy Presidente de la Práctica Médica Grupal de Genética del Centro Médico ABC. Antes fui Subdirector de Investigación Médica en el Instituto Nacional de Medicina Genómica (INMEGEN) y Profesor Titular de la Alta Especialidad en Enfermedades Hereditarias avalada por la UNAM. He publicado artículos en revistas médicas nacionales e internacionales y he participado como ponente en congresos de la especialidad en distintos países.</p>
+    </div>
+    <div class="lang-en">
+      <p class="entrada">I’m a medical geneticist with more than twenty years of clinical practice. I trained as a physician at Universidad Anáhuac del Norte and completed my specialty in Medical Genetics at Hospital General de México, endorsed by UNAM.</p>
+      <p>I work with patients and families at every stage of life: from prenatal diagnosis and genetic conditions in newborns and children to oncogenetics, connective tissue disorders and rare diseases. In every case, an accurate diagnosis matters as much as listening to you and making sure you understand each step.</p>
+      <p>I currently serve as Medical Director of Géntodos, a Mexican genomic and genetic testing laboratory. I am also President of the Group Medical Practice of Genetics at Centro Médico ABC. I previously served as Deputy Director of Medical Research at the National Institute of Genomic Medicine (INMEGEN) and as Professor of its UNAM-endorsed Postgraduate Program in Hereditary Diseases. I have published in national and international medical journals and have spoken at specialty congresses in several countries.</p>
     </div>
   </div>
-</div>
-
-<!-- SOBRE EL DR -->
-<section class="sobre" id="sobre">
-  <div class="container">
-    <div class="sobre-grid">
-      <div class="sobre-left">
-        <h2 class="section-title">
-          <span class="lang-es">Mi formación académica</span>
-          <span class="lang-en">My academic background</span>
-        </h2>
-        <div class="formacion">
-          <div class="form-item">
-            <div class="form-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-            <div class="form-text">
-              <strong>
-                <span class="lang-es">Médico Cirujano</span>
-                <span class="lang-en">Medical Degree (M.D.)</span>
-              </strong>
-              <span>
-                <span class="lang-es">Universidad Anáhuac del Norte, Título UNAM</span>
-                <span class="lang-en">Universidad Anáhuac del Norte, UNAM degree</span>
-              </span>
-            </div>
-          </div>
-          <div class="form-item">
-            <div class="form-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg></div>
-            <div class="form-text">
-              <strong>
-                <span class="lang-es">Especialidad en Genética Médica</span>
-                <span class="lang-en">Medical Genetics Specialty</span>
-              </strong>
-              <span>
-                <span class="lang-es">Hospital General de México, UNAM</span>
-                <span class="lang-en">Hospital General de México, UNAM</span>
-              </span>
-            </div>
-          </div>
-          <div class="form-item">
-            <div class="form-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-            <div class="form-text">
-              <strong>
-                <span class="lang-es">Jefe de Residentes, Genética Médica</span>
-                <span class="lang-en">Chief Resident, Medical Genetics</span>
-              </strong>
-              <span>Hospital General de México, 2002 a 2003</span>
-            </div>
-          </div>
-          <div class="form-item">
-            <div class="form-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
-            <div class="form-text">
-              <strong>
-                <span class="lang-es">Servicio Social</span>
-                <span class="lang-en">Social Service</span>
-              </strong>
-              <span>
-                <span class="lang-es">Instituto Nacional de Perinatología</span>
-                <span class="lang-en">National Institute of Perinatology</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CÉDULAS -->
-        <div class="cedulas">
-          <h3>
-            <span class="lang-es">Cédulas y Certificación</span>
-            <span class="lang-en">Licenses & Certification</span>
-          </h3>
-          <div class="cedula-item">
-            <span class="lang-es">Cédula Profesional</span>
-            <span class="lang-en">Professional License</span>
-            <span>2792071</span>
-          </div>
-          <div class="cedula-item">
-            <span class="lang-es">Cédula de Especialista</span>
-            <span class="lang-en">Specialist License</span>
-            <span>4110957</span>
-          </div>
-          <div class="cedula-item">
-            <span class="lang-es">Certificado y Recertificado, Consejo Mexicano de Genética, A.C.</span>
-            <span class="lang-en">Certified & Recertified, Mexican Council of Genetics, A.C.</span>
-            <span>No. 193</span>
-          </div>
-        </div>
-
-        <!-- ILUSTRACIÓN -->
-        <img src="WhatsApp%20Image%202026-04-03%20at%2014.57.17.jpeg" alt="Ilustración Dr. Kershenovich" class="ilustracion">
-      </div>
-
-      <div class="sobre-right">
-        <h2 class="section-title">
-          <span class="lang-es">Sobre mí</span>
-          <span class="lang-en">About me</span>
-        </h2>
-        <p class="lang-es">
-          Soy médico genetista y llevo más de veinte años dedicado a la práctica clínica. Me formé como médico cirujano en la Universidad Anáhuac del Norte e hice mi especialidad en Genética Médica en el Hospital General de México, con aval de la UNAM.
-        </p>
-        <p class="lang-en">
-          I’m a medical geneticist with more than twenty years of clinical practice. I trained as a physician at Universidad Anáhuac del Norte and completed my specialty in Medical Genetics at Hospital General de México, endorsed by UNAM.
-        </p>
-        <p class="lang-es">
-          Acompaño a pacientes y familias en todas las etapas de la vida: desde el diagnóstico prenatal y las enfermedades genéticas en recién nacidos y niños, hasta la oncogenética, las enfermedades del tejido conectivo y las enfermedades raras. En todos estos casos, un diagnóstico preciso importa tanto como escucharte y que entiendas cada paso.
-        </p>
-        <p class="lang-en">
-          I work with patients and families at every stage of life: from prenatal diagnosis and genetic conditions in newborns and children to oncogenetics, connective tissue disorders and rare diseases. In every case, an accurate diagnosis matters as much as listening to you and making sure you understand each step.
-        </p>
-        <p class="lang-es">
-          Actualmente soy Director Médico de Géntodos, un laboratorio mexicano de estudios genómicos y genéticos. También soy Presidente de la Práctica Médica Grupal de Genética del Centro Médico ABC. Antes fui Subdirector de Investigación Médica en el Instituto Nacional de Medicina Genómica (INMEGEN) y Profesor Titular de la Alta Especialidad en Enfermedades Hereditarias avalada por la UNAM. He publicado artículos en revistas médicas nacionales e internacionales y he participado como ponente en congresos de la especialidad en distintos países.
-        </p>
-        <p class="lang-en">
-          I currently serve as Medical Director of Géntodos, a Mexican genomic and genetic testing laboratory. I am also President of the Group Medical Practice of Genetics at Centro Médico ABC. I previously served as Deputy Director of Medical Research at the National Institute of Genomic Medicine (INMEGEN) and as Professor of its UNAM-endorsed Postgraduate Program in Hereditary Diseases. I have published in national and international medical journals and have spoken at specialty congresses in several countries.
-        </p>
-        <div class="tags">
-          <span class="tag lang-es">Genética Clínica</span>
-          <span class="tag lang-en">Clinical Genetics</span>
-          <span class="tag lang-es">Oncogenética</span>
-          <span class="tag lang-en">Oncogenetics</span>
-          <span class="tag lang-es">Diagnóstico Prenatal</span>
-          <span class="tag lang-en">Prenatal Diagnosis</span>
-          <span class="tag lang-es">Enfermedades Raras</span>
-          <span class="tag lang-en">Rare Diseases</span>
-          <span class="tag lang-es">Tejido Conectivo</span>
-          <span class="tag lang-en">Connective Tissue</span>
-          <span class="tag lang-es">Porfiria</span>
-          <span class="tag lang-en">Porphyria</span>
-          <span class="tag lang-es">Ehlers-Danlos</span>
-          <span class="tag lang-en">Ehlers-Danlos</span>
-          <span class="tag lang-es">Genómica</span>
-          <span class="tag lang-en">Genomics</span>
-        </div>
-      </div>
-    </div>
+  <div class="ficha">
+    <h3><span class="lang-es">Formación académica</span><span class="lang-en">Academic background</span></h3>
+    <dl>
+      <dt><span class="lang-es">Médico Cirujano</span><span class="lang-en">Medical Degree (M.D.)</span></dt>
+      <dd><span class="lang-es">Universidad Anáhuac del Norte, título UNAM</span><span class="lang-en">Universidad Anáhuac del Norte, UNAM degree</span></dd>
+      <dt><span class="lang-es">Especialidad en Genética Médica</span><span class="lang-en">Medical Genetics Specialty</span></dt>
+      <dd>Hospital General de México, UNAM</dd>
+      <dt><span class="lang-es">Jefe de Residentes, Genética Médica</span><span class="lang-en">Chief Resident, Medical Genetics</span></dt>
+      <dd><span class="lang-es">Hospital General de México, 2002 a 2003</span><span class="lang-en">Hospital General de México, 2002 to 2003</span></dd>
+      <dt><span class="lang-es">Servicio Social</span><span class="lang-en">Social Service</span></dt>
+      <dd><span class="lang-es">Instituto Nacional de Perinatología</span><span class="lang-en">National Institute of Perinatology</span></dd>
+    </dl>
+    <h3><span class="lang-es">Cédulas y certificación</span><span class="lang-en">Licenses and certification</span></h3>
+    <dl>
+      <dt><span class="lang-es">Cédula Profesional</span><span class="lang-en">Professional License</span></dt>
+      <dd>2792071</dd>
+      <dt><span class="lang-es">Cédula de Especialista</span><span class="lang-en">Specialist License</span></dt>
+      <dd>4110957</dd>
+      <dt><span class="lang-es">Certificado y Recertificado, Consejo Mexicano de Genética, A.C.</span><span class="lang-en">Certified and Recertified, Mexican Council of Genetics, A.C.</span></dt>
+      <dd>No. 193</dd>
+    </dl>
   </div>
 </section>
 
-<!-- ESPECIALIDADES -->
-<section class="especialidades" id="especialidades">
-  <div class="container">
-    <h2 class="section-title">
-      <span class="lang-es">¿En qué te<br>puedo ayudar?</span>
-      <span class="lang-en">How can<br>I help you?</span>
-    </h2>
-    <p class="esp-intro lang-es">Diagnostico y acompaño condiciones hereditarias en todas las etapas de la vida, desde el embarazo hasta la edad adulta.</p>
-    <p class="esp-intro lang-en">I diagnose and care for hereditary conditions at every stage of life, from pregnancy through adulthood.</p>
-    <div class="esp-grid">
-      <div class="esp-card">
-        <h3><span class="lang-es">Genética Neonatal y Pediátrica</span><span class="lang-en">Neonatal & Pediatric Genetics</span></h3>
-        <p><span class="lang-es">Diagnóstico temprano de síndromes genéticos, anomalías cromosómicas y enfermedades metabólicas hereditarias en recién nacidos y niños.</span><span class="lang-en">Early diagnosis of genetic syndromes, chromosomal abnormalities, and hereditary metabolic diseases in newborns and children.</span></p>
-      </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Diagnóstico Prenatal</span><span class="lang-en">Prenatal Diagnosis</span></h3>
+<!-- ESPECIALIDADES: los dibujos son árboles familiares con la notación que usan los genetistas -->
+<section class="marco ayuda" id="especialidades">
+  <div class="ayuda-inicio">
+    <div>
+      <h2><span class="lang-es">¿En qué te puedo ayudar?</span><span class="lang-en">How can I help you?</span></h2>
+      <p>
+        <span class="lang-es">Diagnostico y acompaño condiciones hereditarias en todas las etapas de la vida, desde el embarazo hasta la edad adulta.</span>
+        <span class="lang-en">I diagnose and care for hereditary conditions at every stage of life, from pregnancy through adulthood.</span>
+      </p>
+      <p class="clave">
+        <span class="lang-es">Así se dibuja una familia en genética: cuadrado para un hombre, círculo para una mujer, rombo para un embarazo y relleno para quien tiene la condición.</span>
+        <span class="lang-en">This is how genetics draws a family: a square for a man, a circle for a woman, a diamond for a pregnancy, and filled in for whoever has the condition.</span>
+      </p>
+    </div>
+    <div class="adn">
+      <video width="640" height="360" loop muted playsinline preload="none" poster="dna-poster.jpg" aria-label="Animación de una molécula de ADN">
+        <source src="dna-small.mp4" type="video/mp4">
+      </video>
+      <button type="button"><span class="lang-es">Ver cómo se mueve el ADN</span><span class="lang-en">See how DNA moves</span></button>
+      <button type="button" hidden><span class="lang-es">Pausar</span><span class="lang-en">Pause</span></button>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <h3><span class="lang-es">Antes y durante el embarazo</span><span class="lang-en">Before and during pregnancy</span>
+      <svg viewBox="0 0 168 120" aria-hidden="true">
+        <path d="M48 24H120M84 24V76"/>
+        <rect x="20" y="10" width="28" height="28"/><circle cx="134" cy="24" r="14"/>
+        <path class="lleno" d="M84 74L102 92 84 110 66 92Z"/>
+      </svg>
+    </h3>
+    <div class="temas">
+      <div>
+        <h4><span class="lang-es">Diagnóstico Prenatal</span><span class="lang-en">Prenatal Diagnosis</span></h4>
         <p><span class="lang-es">Evaluación genética durante el embarazo mediante pruebas no invasivas (NIPT), amniocentesis y asesoramiento genético preconcepcional.</span><span class="lang-en">Genetic evaluation during pregnancy through non-invasive tests (NIPT), amniocentesis, and preconception genetic counseling.</span></p>
       </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Oncogenética</span><span class="lang-en">Oncogenetics</span></h3>
-        <p><span class="lang-es">Identificación de predisposición hereditaria al cáncer, asesoramiento en riesgos familiares y vigilancia en portadores de variantes patogénicas.</span><span class="lang-en">Identification of hereditary cancer predisposition, family risk counseling, and surveillance in pathogenic variant carriers.</span></p>
-      </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Enfermedades Metabólicas Hereditarias</span><span class="lang-en">Hereditary Metabolic Diseases</span></h3>
-        <p><span class="lang-es">Diagnóstico y seguimiento de errores innatos del metabolismo, incluyendo enfermedades lisosomales, glucogenosis y aminoacidopatías.</span><span class="lang-en">Diagnosis and follow-up of inborn errors of metabolism, including lysosomal diseases, glycogenoses, and aminoacidopathies.</span></p>
-      </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Infertilidad de Causa Genética</span><span class="lang-en">Genetic-Cause Infertility</span></h3>
+      <div>
+        <h4><span class="lang-es">Infertilidad de Causa Genética</span><span class="lang-en">Genetic-Cause Infertility</span></h4>
         <p><span class="lang-es">Estudio cromosómico en parejas con infertilidad o pérdidas gestacionales repetidas. Soy miembro de la American Society of Reproductive Medicine.</span><span class="lang-en">Chromosomal study in couples with infertility or recurrent pregnancy loss. I’m a member of the American Society of Reproductive Medicine.</span></p>
       </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Revisión de Pruebas Genéticas</span><span class="lang-en">Genetic Test Review</span></h3>
-        <p><span class="lang-es">Si ya tienes resultados de paneles genómicos, secuenciación masiva (NGS) o arrays cromosómicos, te ayudo a entender qué significan.</span><span class="lang-en">If you already have results from genomic panels, massively parallel sequencing (NGS) or chromosomal arrays, I’ll help you understand what they mean.</span></p>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <h3><span class="lang-es">Recién nacidos y niños</span><span class="lang-en">Newborns and children</span>
+      <svg viewBox="0 0 168 120" aria-hidden="true">
+        <path d="M48 24H120M84 24V56M34 56H134M34 56V80M84 56V80M134 56V80"/>
+        <rect x="20" y="10" width="28" height="28"/><circle cx="134" cy="24" r="14"/>
+        <circle cx="34" cy="94" r="14"/><rect class="lleno" x="70" y="80" width="28" height="28"/><circle cx="134" cy="94" r="14"/>
+      </svg>
+    </h3>
+    <div class="temas uno">
+      <div>
+        <h4><span class="lang-es">Genética Neonatal y Pediátrica</span><span class="lang-en">Neonatal and Pediatric Genetics</span></h4>
+        <p><span class="lang-es">Diagnóstico temprano de síndromes genéticos, anomalías cromosómicas y enfermedades metabólicas hereditarias en recién nacidos y niños.</span><span class="lang-en">Early diagnosis of genetic syndromes, chromosomal abnormalities, and hereditary metabolic diseases in newborns and children.</span></p>
       </div>
-      <div class="esp-card">
-        <h3><span class="lang-es">Enfermedades del Tejido Conectivo</span><span class="lang-en">Connective Tissue Diseases</span></h3>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <h3><span class="lang-es">A cualquier edad</span><span class="lang-en">At any age</span>
+      <svg class="tres" viewBox="0 0 210 178" aria-hidden="true">
+        <path d="M104 24H162M133 24V56M96 56H170M96 56V76M170 56V76M38 90H82M60 90V146"/>
+        <rect x="76" y="10" width="28" height="28"/><circle class="lleno" cx="176" cy="24" r="14"/>
+        <rect x="10" y="76" width="28" height="28"/><circle class="lleno" cx="96" cy="90" r="14"/><rect x="156" y="76" width="28" height="28"/>
+        <circle class="lleno" cx="60" cy="160" r="14"/>
+      </svg>
+    </h3>
+    <div class="temas">
+      <div>
+        <h4><span class="lang-es">Oncogenética</span><span class="lang-en">Oncogenetics</span></h4>
+        <p><span class="lang-es">Identificación de predisposición hereditaria al cáncer, asesoramiento en riesgos familiares y vigilancia en portadores de variantes patogénicas.</span><span class="lang-en">Identification of hereditary cancer predisposition, family risk counseling, and surveillance in pathogenic variant carriers.</span></p>
+      </div>
+      <div>
+        <h4><span class="lang-es">Enfermedades Metabólicas Hereditarias</span><span class="lang-en">Hereditary Metabolic Diseases</span></h4>
+        <p><span class="lang-es">Diagnóstico y seguimiento de errores innatos del metabolismo, incluyendo enfermedades lisosomales, glucogenosis y aminoacidopatías.</span><span class="lang-en">Diagnosis and follow-up of inborn errors of metabolism, including lysosomal diseases, glycogenoses, and aminoacidopathies.</span></p>
+      </div>
+      <div>
+        <h4><span class="lang-es">Enfermedades del Tejido Conectivo</span><span class="lang-en">Connective Tissue Diseases</span></h4>
         <p><span class="lang-es">Diagnóstico y manejo de condiciones como el síndrome de Ehlers-Danlos, Marfan y otras displasias del tejido conectivo de base hereditaria.</span><span class="lang-en">Diagnosis and management of conditions such as Ehlers-Danlos syndrome, Marfan, and other hereditary connective tissue dysplasias.</span></p>
       </div>
-      <a class="esp-card esp-cta" href="https://wa.me/525522712594" target="_blank" rel="noopener noreferrer">
-        <h3><span class="lang-es">¿No ves tu caso aquí?</span><span class="lang-en">Don’t see your case here?</span></h3>
-        <p><span class="lang-es">Escríbeme por WhatsApp con tu pregunta.</span><span class="lang-en">Message me on WhatsApp with your question.</span></p>
-        <span class="esp-cta-link"><span class="lang-es">Escribir por WhatsApp</span><span class="lang-en">Message on WhatsApp</span></span>
-      </a>
+      <div>
+        <h4><span class="lang-es">Revisión de Pruebas Genéticas</span><span class="lang-en">Genetic Test Review</span></h4>
+        <p><span class="lang-es">Si ya tienes resultados de paneles genómicos, secuenciación masiva (NGS) o arrays cromosómicos, te ayudo a entender qué significan.</span><span class="lang-en">If you already have results from genomic panels, massively parallel sequencing (NGS) or chromosomal arrays, I’ll help you understand what they mean.</span></p>
+      </div>
     </div>
+  </div>
+
+  <div class="pregunta">
+    <img src="ilustracion.jpg" width="480" height="480" loading="lazy" alt="Caricatura del Dr. Kershenovich con bata y un modelo de ADN">
+    <div>
+      <h3><span class="lang-es">¿No ves tu caso aquí?</span><span class="lang-en">Don’t see your case here?</span></h3>
+      <p><span class="lang-es">También atiendo porfiria y otras enfermedades raras.</span><span class="lang-en">I also see porphyria and other rare diseases.</span></p>
+      <a href="https://wa.me/525522712594" target="_blank" rel="noopener noreferrer"><span class="lang-es">Escríbeme por WhatsApp con tu pregunta</span><span class="lang-en">Message me on WhatsApp with your question</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="voces" id="resenas">
+  <div class="marco">
+    <h2><span class="lang-es">Lo que dicen mis pacientes</span><span class="lang-en">What my patients say</span></h2>
+    <figure>
+      <blockquote>
+        <p class="lang-es" style="max-width:none">“El Dr. Kershenovich te explica todo con mucha claridad y paciencia. En un tema tan delicado como la genética, transmite calma y genera mucha confianza desde el primer momento.”</p>
+        <p class="lang-en" style="max-width:none">“Dr. Kershenovich explains everything with great clarity and patience. On such a sensitive topic as genetics, he transmits calm and generates great confidence from the very first moment.”</p>
+      </blockquote>
+      <figcaption><span class="lang-es">Paciente verificado, Centro Médico ABC, Santa Fe. 5 de 5 estrellas.</span><span class="lang-en">Verified patient, Centro Médico ABC, Santa Fe. 5 out of 5 stars.</span></figcaption>
+    </figure>
+    <figure>
+      <blockquote>
+        <p class="lang-es">“Excelente médico y muy profesional. Ayuda a procesar las cosas más fácil, generando confianza y seguridad. Explica todo el proceso y hace que uno se vaya relajando y se sienta mejor.”</p>
+        <p class="lang-en">“Excellent doctor and very professional. He helps you process things more easily, generating confidence and security. He explains everything and makes you feel at ease.”</p>
+      </blockquote>
+      <figcaption><span class="lang-es">Paciente verificado, Doctoralia, revisión de pruebas genéticas. 5 de 5 estrellas.</span><span class="lang-en">Verified patient, Doctoralia, genetic test review. 5 out of 5 stars.</span></figcaption>
+    </figure>
+    <figure>
+      <blockquote>
+        <p class="lang-es">“Trato muy humano y profundo conocimiento. Nos orientó en un caso familiar complejo y sentimos que estábamos en las mejores manos. Totalmente recomendado.”</p>
+        <p class="lang-en">“Very human treatment and deep knowledge. He guided us through a complex family case and we felt we were in the best hands. Highly recommended.”</p>
+      </blockquote>
+      <figcaption><span class="lang-es">Paciente verificado, Top Doctors. 5 de 5 estrellas.</span><span class="lang-en">Verified patient, Top Doctors. 5 out of 5 stars.</span></figcaption>
+    </figure>
+    <p class="nota">
+      <span class="lang-es"><b>10/10</b> Recomendado por el 100% de mis pacientes. Calificación verificada en plataformas médicas independientes: Doctoralia, Top Doctors y Centro Médico ABC.</span>
+      <span class="lang-en"><b>10/10</b> Recommended by 100% of my patients. Verified rating on independent medical platforms: Doctoralia, Top Doctors and Centro Médico ABC.</span>
+    </p>
   </div>
 </section>
 
 <!-- TRAYECTORIA -->
-<section class="trayectoria" id="trayectoria">
-  <div class="container">
-    <div class="tray-grid">
-      <div>
-        <h2 class="section-title">
-          <span class="lang-es">Mi trayectoria profesional</span>
-          <span class="lang-en">My professional career</span>
-        </h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-role lang-es">Director Médico</div>
-            <div class="tl-role lang-en">Medical Director</div>
-            <div class="tl-where"><a href="https://gentodos.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;">Géntodos</a></div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Presidente, Práctica Médica Grupal de Genética</div>
-            <div class="tl-role lang-en">President, Group Medical Practice of Genetics</div>
-            <div class="tl-where">Centro Médico ABC</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Miembro del Tumor Board</div>
-            <div class="tl-role lang-en">Tumor Board Member</div>
-            <div class="tl-where">Centro Médico ABC</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Miembro del Comité de Ética en Investigación</div>
-            <div class="tl-role lang-en">Research Ethics Committee Member</div>
-            <div class="tl-where">Centro Médico ABC</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Miembro del Comité Científico</div>
-            <div class="tl-role lang-en">Scientific Committee Member</div>
-            <div class="tl-where">Face2Gene</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Médico Consultor</div>
-            <div class="tl-role lang-en">Medical Consultant</div>
-            <div class="tl-where lang-es">Sociedad Mexicana para Porfiria</div>
-            <div class="tl-where lang-en">Mexican Society for Porphyria</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Médico Consultor</div>
-            <div class="tl-role lang-en">Medical Consultant</div>
-            <div class="tl-where lang-es">FEMEXER, Federación Mexicana de Enfermedades Raras</div>
-            <div class="tl-where lang-en">FEMEXER, Mexican Federation of Rare Diseases</div>
-          </div>
-        </div>
-        <h3 class="section-tag" style="margin-top:1rem;">
-          <span class="lang-es">Cargos anteriores</span>
-          <span class="lang-en">Previous Positions</span>
-        </h3>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-role lang-es">Subdirector de Investigación Médica</div>
-            <div class="tl-role lang-en">Deputy Director of Medical Research</div>
-            <div class="tl-where">Instituto Nacional de Medicina Genómica (INMEGEN)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-role lang-es">Profesor Titular, Alta Especialidad en Enfermedades Hereditarias</div>
-            <div class="tl-role lang-en">Professor, Advanced Specialty in Hereditary Diseases</div>
-            <div class="tl-where">INMEGEN y UNAM</div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h2 class="section-title">
-          <span class="lang-es">Sociedades a las que pertenezco</span>
-          <span class="lang-en">Societies I belong to</span>
-        </h2>
-        <div class="memb-list">
-          <div class="memb-item">Consejo Mexicano de Genética Humana</div>
-          <div class="memb-item">Asociación Mexicana de Genética Humana</div>
-          <div class="memb-item">American College of Medical Genetics and Genomics (ACMG)</div>
-          <div class="memb-item">American Society of Human Genetics (ASHG)</div>
-          <div class="memb-item">European Society of Human Genetics (ESHG)</div>
-          <div class="memb-item">American Society of Reproductive Medicine (ASRM)</div>
-          <div class="memb-item">American Porphyria Foundation</div>
-          <div class="memb-item">International Porphyria Network</div>
-          <div class="memb-item">Ehlers-Danlos Society</div>
-          <div class="memb-item lang-es">Consorcio Internacional de Ehlers-Danlos</div>
-          <div class="memb-item lang-en">International Ehlers-Danlos Consortium</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HORARIOS Y PRECIO -->
-<section class="horarios" id="horarios">
-  <div class="container">
-    <h2 class="section-title">
-      <span class="lang-es">Horarios de consulta</span>
-      <span class="lang-en">Consultation schedule</span>
-    </h2>
-    <div class="hor-grid">
-      <div class="hor-card">
-        <div class="hor-card-head">
-          <span class="lang-es">Consulta Presencial</span>
-          <span class="lang-en">In-Person Consultation</span>
-          <span>Centro Médico ABC, Santa Fe</span>
-        </div>
-        <table class="hor-table">
-          <tr><td><span class="lang-es">Miércoles</span><span class="lang-en">Wednesday</span></td><td>4:00 a 8:00 pm</td></tr>
-          <tr><td><span class="lang-es">Jueves</span><span class="lang-en">Thursday</span></td><td>4:00 a 8:00 pm</td></tr>
-        </table>
-      </div>
-      <div class="hor-card">
-        <div class="hor-card-head">
-          <span class="lang-es">Consulta en Línea</span>
-          <span class="lang-en">Online Consultation</span>
-          <span>Telemedicina por videollamada</span>
-        </div>
-        <table class="hor-table">
-          <tr><td><span class="lang-es">Lunes</span><span class="lang-en">Monday</span></td><td>4:00 a 7:00 pm</td></tr>
-          <tr><td><span class="lang-es">Martes</span><span class="lang-en">Tuesday</span></td><td>4:00 a 7:00 pm</td></tr>
-          <tr><td><span class="lang-es">Viernes</span><span class="lang-en">Friday</span></td><td>6:00 a 8:00 pm</td></tr>
-          <tr><td><span class="lang-es">Sábado</span><span class="lang-en">Saturday</span></td><td>9:00 a 11:00 am</td></tr>
-        </table>
-      </div>
-    </div>
-    <p class="hor-note lang-es">* Última consulta presencial a las 8:00 pm. Para agendar comunícate por WhatsApp o a través de Doctoralia.</p>
-    <p class="hor-note lang-en">* Last in-person appointment at 8:00 pm. To book, message me on WhatsApp or use Doctoralia.</p>
-  </div>
-</section>
-
-<!-- RESEÑAS -->
-<section class="resenas" id="resenas">
-  <div class="container">
-    <h2 class="section-title">
-      <span class="lang-es">Lo que dicen mis pacientes</span>
-      <span class="lang-en">What my patients say</span>
-    </h2>
-    <div class="rev-grid">
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text lang-es">“Excelente médico y muy profesional. Ayuda a procesar las cosas más fácil, generando confianza y seguridad. Explica todo el proceso y hace que uno se vaya relajando y se sienta mejor.”</p>
-        <p class="rev-text lang-en">“Excellent doctor and very professional. He helps you process things more easily, generating confidence and security. He explains everything and makes you feel at ease.”</p>
-        <div class="rev-author lang-es">Paciente verificado</div>
-        <div class="rev-author lang-en">Verified patient</div>
-        <div class="rev-source">Doctoralia, <span class="lang-es">Revisión de pruebas genéticas</span><span class="lang-en">Genetic test review</span></div>
-      </div>
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text lang-es">“El Dr. Kershenovich te explica todo con mucha claridad y paciencia. En un tema tan delicado como la genética, transmite calma y genera mucha confianza desde el primer momento.”</p>
-        <p class="rev-text lang-en">“Dr. Kershenovich explains everything with great clarity and patience. On such a sensitive topic as genetics, he transmits calm and generates great confidence from the very first moment.”</p>
-        <div class="rev-author lang-es">Paciente verificado</div>
-        <div class="rev-author lang-en">Verified patient</div>
-        <div class="rev-source">Centro Médico ABC, Santa Fe</div>
-      </div>
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text lang-es">“Trato muy humano y profundo conocimiento. Nos orientó en un caso familiar complejo y sentimos que estábamos en las mejores manos. Totalmente recomendado.”</p>
-        <p class="rev-text lang-en">“Very human treatment and deep knowledge. He guided us through a complex family case and we felt we were in the best hands. Highly recommended.”</p>
-        <div class="rev-author lang-es">Paciente verificado</div>
-        <div class="rev-author lang-en">Verified patient</div>
-        <div class="rev-source">Top Doctors</div>
-      </div>
-    </div>
-    <div class="rating-row">
-      <div class="rating-big">10/10</div>
-      <div class="rating-details">
-        <strong class="lang-es">Recomendado por el 100% de mis pacientes</strong>
-        <strong class="lang-en">Recommended by 100% of my patients</strong>
-        <span class="lang-es">Calificación verificada en plataformas médicas independientes</span>
-        <span class="lang-en">Verified rating on independent medical platforms</span>
-        <span style="margin-top:0.4rem; display:block;">Doctoralia, Top Doctors y Centro Médico ABC</span>
-      </div>
-    </div>
+<section class="marco camino" id="trayectoria">
+  <img src="foto1.jpeg" width="1024" height="932" loading="lazy" alt="El Dr. Ronny Kershenovich de traje en un acto oficial, con banderas detrás.">
+  <div>
+    <h2><span class="lang-es">Mi trayectoria profesional</span><span class="lang-en">My professional career</span></h2>
+    <ul class="cargos">
+      <li><b><span class="lang-es">Director Médico</span><span class="lang-en">Medical Director</span></b> <a href="https://gentodos.com/" target="_blank" rel="noopener noreferrer">Géntodos</a></li>
+      <li><b><span class="lang-es">Presidente, Práctica Médica Grupal de Genética</span><span class="lang-en">President, Group Medical Practice of Genetics</span></b> <span>Centro Médico ABC</span></li>
+      <li><b><span class="lang-es">Miembro del Tumor Board</span><span class="lang-en">Tumor Board Member</span></b> <span>Centro Médico ABC</span></li>
+      <li><b><span class="lang-es">Miembro del Comité de Ética en Investigación</span><span class="lang-en">Research Ethics Committee Member</span></b> <span>Centro Médico ABC</span></li>
+      <li><b><span class="lang-es">Miembro del Comité Científico</span><span class="lang-en">Scientific Committee Member</span></b> <span>Face2Gene</span></li>
+      <li><b><span class="lang-es">Médico Consultor</span><span class="lang-en">Medical Consultant</span></b> <span><span class="lang-es">Sociedad Mexicana para Porfiria</span><span class="lang-en">Mexican Society for Porphyria</span></span></li>
+      <li><b><span class="lang-es">Médico Consultor</span><span class="lang-en">Medical Consultant</span></b> <span><span class="lang-es">FEMEXER, Federación Mexicana de Enfermedades Raras</span><span class="lang-en">FEMEXER, Mexican Federation of Rare Diseases</span></span></li>
+    </ul>
+    <h3><span class="lang-es">Cargos anteriores</span><span class="lang-en">Previous positions</span></h3>
+    <ul class="cargos antes">
+      <li><b><span class="lang-es">Subdirector de Investigación Médica</span><span class="lang-en">Deputy Director of Medical Research</span></b> <span>Instituto Nacional de Medicina Genómica (INMEGEN)</span></li>
+      <li><b><span class="lang-es">Profesor Titular, Alta Especialidad en Enfermedades Hereditarias</span><span class="lang-en">Professor, Advanced Specialty in Hereditary Diseases</span></b> <span><span class="lang-es">INMEGEN y UNAM</span><span class="lang-en">INMEGEN and UNAM</span></span></li>
+    </ul>
+    <h3><span class="lang-es">Sociedades a las que pertenezco</span><span class="lang-en">Societies I belong to</span></h3>
+    <ul class="sociedades">
+      <li>Consejo Mexicano de Genética Humana</li>
+      <li>Asociación Mexicana de Genética Humana</li>
+      <li>American College of Medical Genetics and Genomics (ACMG)</li>
+      <li>American Society of Human Genetics (ASHG)</li>
+      <li>European Society of Human Genetics (ESHG)</li>
+      <li>American Society of Reproductive Medicine (ASRM)</li>
+      <li>American Porphyria Foundation</li>
+      <li>International Porphyria Network</li>
+      <li>Ehlers-Danlos Society</li>
+      <li><span class="lang-es">Consorcio Internacional de Ehlers-Danlos</span><span class="lang-en">International Ehlers-Danlos Consortium</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- CONTACTO -->
-<section class="contacto" id="contacto">
-  <div class="container">
-    <div class="contact-grid">
-      <div>
-        <h2 class="section-title">
-          <span class="lang-es">Agenda tu consulta</span>
-          <span class="lang-en">Book your appointment</span>
-        </h2>
-        <p style="color:var(--gray); font-size:0.9rem; line-height:1.7;" class="lang-es">
-          Puedes agendar tu consulta conmigo por WhatsApp o en Doctoralia.
-        </p>
-        <p style="color:var(--gray); font-size:0.9rem; line-height:1.7;" class="lang-en">
-          You can book your appointment with me on WhatsApp or through Doctoralia.
-        </p>
-        <div class="contact-actions">
-          <a href="https://wa.me/525522712594" class="btn-wa-big" target="_blank" rel="noopener noreferrer">
-            <img src="WhatsApp.svg.png" alt="WhatsApp" style="height:28px;width:28px;object-fit:contain;flex-shrink:0;">
-            <div>
-              <strong class="lang-es">WhatsApp directo</strong>
-              <strong class="lang-en">Direct WhatsApp</strong>
-              <span class="btn-sub">+52 55 2271 2594</span>
-            </div>
-          </a>
-          <a href="https://www.doctoralia.com.mx/ronny-kershenovich-sefchovich/genetista/cuajimalpa-de-morelos" class="btn-doc-big" target="_blank" rel="noopener noreferrer">
-            <span class="btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-            <div>
-              <strong class="lang-es">Agendar en Doctoralia</strong>
-              <strong class="lang-en">Book on Doctoralia</strong>
-              <span class="btn-sub lang-es">Agenda en línea verificada</span>
-              <span class="btn-sub lang-en">Verified online scheduling</span>
-            </div>
-          </a>
-        </div>
+<section class="cita" id="contacto">
+  <div class="marco">
+    <div>
+      <h2><span class="lang-es">Agenda tu consulta</span><span class="lang-en">Book your appointment</span></h2>
+      <p><span class="lang-es">Puedes agendar tu consulta conmigo por WhatsApp o en Doctoralia.</span><span class="lang-en">You can book your appointment with me on WhatsApp or through Doctoralia.</span></p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/525522712594" target="_blank" rel="noopener noreferrer"><span class="lang-es">WhatsApp: +52 55 2271 2594</span><span class="lang-en">WhatsApp: +52 55 2271 2594</span></a>
+        <a class="boton claro" href="https://www.doctoralia.com.mx/ronny-kershenovich-sefchovich/genetista/cuajimalpa-de-morelos" target="_blank" rel="noopener noreferrer"><span class="lang-es">Agenda en Doctoralia</span><span class="lang-en">Book on Doctoralia</span></a>
       </div>
-      <div>
-        <h3 class="section-tag">
-          <span class="lang-es">Dónde encontrarme</span>
-          <span class="lang-en">Where to find me</span>
-        </h3>
-        <div class="contact-info">
-          <div class="ci-item">
-            <div class="ci-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div>
-              <div class="ci-label lang-es">Consultorio</div>
-              <div class="ci-label lang-en">Office</div>
-              <div class="ci-value lang-es">
-                Centro Médico ABC, Campus Santa Fe<br>
-                Av. Carlos Graef Fernández No. 154,<br>
-                Edificio de Ginecología-Obstetricia y Pediatría,<br>
-                Planta Baja, Consultorio 1B<br>
-                Col. Santa Fe, Cuajimalpa, 05348, CDMX
-              </div>
-              <div class="ci-value lang-en">
-                Centro Médico ABC, Santa Fe Campus<br>
-                Av. Carlos Graef Fernández No. 154,<br>
-                Gynecology-Obstetrics & Pediatrics Building,<br>
-                Ground Floor, Office 1B<br>
-                Col. Santa Fe, Cuajimalpa, 05348, CDMX
-              </div>
-            </div>
-          </div>
-          <div class="ci-item">
-            <div class="ci-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.35 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.86 5.86l1.17-1.17a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
-            <div>
-              <div class="ci-label lang-es">Teléfonos</div>
-              <div class="ci-label lang-en">Phone numbers</div>
-              <div class="ci-value">
-                <span class="lang-es">WhatsApp / Directo: </span>
-                <span class="lang-en">WhatsApp / Direct: </span>
-                +52 55 2271 2594<br>
-                <span class="lang-es">Consultorio: </span>
-                <span class="lang-en">Office: </span>
-                55 1664 7227
-              </div>
-            </div>
-          </div>
-          <div class="ci-item">
-            <div class="ci-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-            <div>
-              <div class="ci-label lang-es">Correo electrónico</div>
-              <div class="ci-label lang-en">Email</div>
-              <div class="ci-value">genetista@me.com</div>
-            </div>
-          </div>
-        </div>
-        <div class="mapa-wrap">
-          <button type="button" class="mapa-load" onclick="loadMap(this)"
-            data-src="https://maps.google.com/maps?q=Centro+M%C3%A9dico+ABC+Campus+Santa+Fe,+Av.+Carlos+Graef+Fern%C3%A1ndez+154,+Cuajimalpa,+Ciudad+de+M%C3%A9xico&amp;output=embed">
-            <span class="mapa-title"><span class="lang-es">Ver mapa</span><span class="lang-en">Show map</span></span>
-            <span class="mapa-note"><span class="lang-es">Se carga desde Google Maps al tocarlo</span><span class="lang-en">Loads from Google Maps when tapped</span></span>
-          </button>
-        </div>
-      </div>
+    </div>
+    <address>
+      <dl>
+        <dt><span class="lang-es">Consultorio</span><span class="lang-en">Office</span></dt>
+        <dd>
+          <span class="lang-es">Centro Médico ABC, Campus Santa Fe<br>Av. Carlos Graef Fernández No. 154<br>Edificio de Ginecología-Obstetricia y Pediatría<br>Planta Baja, Consultorio 1B<br>Col. Santa Fe, Cuajimalpa, 05348, CDMX</span>
+          <span class="lang-en">Centro Médico ABC, Santa Fe Campus<br>Av. Carlos Graef Fernández No. 154<br>Gynecology-Obstetrics and Pediatrics Building<br>Ground Floor, Office 1B<br>Col. Santa Fe, Cuajimalpa, 05348, CDMX</span>
+        </dd>
+        <dt><span class="lang-es">Teléfono del consultorio</span><span class="lang-en">Office phone</span></dt>
+        <dd><a href="tel:+525516647227">55 1664 7227</a></dd>
+        <dt><span class="lang-es">Correo electrónico</span><span class="lang-en">Email</span></dt>
+        <dd><a href="mailto:genetista@me.com">genetista@me.com</a></dd>
+      </dl>
+    </address>
+    <div class="mapa">
+      <button type="button" data-src="https://maps.google.com/maps?q=Centro+M%C3%A9dico+ABC+Campus+Santa+Fe,+Av.+Carlos+Graef+Fern%C3%A1ndez+154,+Cuajimalpa,+Ciudad+de+M%C3%A9xico&amp;output=embed">
+        <b><span class="lang-es">Ver mapa</span><span class="lang-en">Show map</span></b>
+        <span class="suave"><span class="lang-es">Se carga desde Google Maps al tocarlo</span><span class="lang-en">Loads from Google Maps when tapped</span></span>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="lang-es">Dr. Ronny Kershenovich Sefchovich, Médico Genetista</span>
-        <span class="lang-en">Dr. Ronny Kershenovich Sefchovich, Medical Geneticist</span>
-      </div>
-      <div class="footer-copy">
-        © 2026 <span class="lang-es">Genética Médica y Medicina Genómica</span><span class="lang-en">Medical Genetics and Genomic Medicine</span>
-      </div>
-      <div class="footer-cedulas">
-        <span class="lang-es">Cédula Prof.: 2792071<br>Cédula Esp.: 4110957<br>Certificado CMG No. 193</span>
-        <span class="lang-en">Prof. License: 2792071<br>Specialist License: 4110957<br>CMG Certificate No. 193</span>
-      </div>
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <img src="logo.jpg" width="720" height="535" loading="lazy" alt="Logo del Dr. Ronny Kershenovich Sefchovich, genetista">
+    <div>
+      <p><span class="lang-es">Dr. Ronny Kershenovich Sefchovich, médico genetista</span><span class="lang-en">Dr. Ronny Kershenovich Sefchovich, medical geneticist</span></p>
+      <p><span class="lang-es">Cédula Prof. 2792071<br>Cédula Esp. 4110957<br>Certificado CMG No. 193</span><span class="lang-en">Prof. License 2792071<br>Specialist License 4110957<br>CMG Certificate No. 193</span></p>
+      <p>© 2026</p>
     </div>
-    <div class="footer-legal">
-      <span class="lang-es">La información de este sitio es general y no sustituye una consulta médica.<br><a href="aviso-privacidad.html">Aviso de privacidad</a>. Este sitio no usa cookies.</span>
-      <span class="lang-en">The information on this site is general and does not replace a medical consultation.<br><a href="aviso-privacidad.html">Privacy notice (Spanish)</a>. This site uses no cookies.</span>
+    <div>
+      <p><span class="lang-es">La información de este sitio es general y no sustituye una consulta médica. Este sitio no usa cookies.</span><span class="lang-en">The information on this site is general and does not replace a medical consultation. This site uses no cookies.</span></p>
+      <a href="aviso-privacidad.html"><span class="lang-es">Aviso de privacidad</span><span class="lang-en">Privacy notice (Spanish)</span></a>
     </div>
   </div>
 </footer>
-
-<script>
-  function setMenu(open) {
-    document.querySelector('.nav-links').classList.toggle('open', open);
-    const btn = document.querySelector('.hamburger');
-    btn.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-  }
-  function toggleMenu() {
-    setMenu(!document.querySelector('.nav-links').classList.contains('open'));
-  }
-  // Cierra el menú al hacer click en un link
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-
-  function toggleLang() {
-    document.body.classList.toggle('en');
-  }
-
-  // Navbar scroll effect
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
-
-  // Carga Google Maps solo cuando la persona lo pide (sin cookies de terceros antes)
-  function loadMap(btn) {
-    const f = document.createElement('iframe');
-    f.src = btn.dataset.src;
-    f.title = 'Mapa del consultorio';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    btn.replaceWith(f);
-  }
-
-  // Hace que iPhone muestre el efecto al presionar (:active)
-  document.addEventListener('touchstart', () => {}, { passive: true });
-
-  // Respeta "Reducir movimiento": detiene el video de fondo
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const dnaBg = document.getElementById('dna-bg');
-  function applyMotionPref() {
-    if (reduceMotion.matches) dnaBg.pause();
-    else dnaBg.play().catch(() => {});
-  }
-  applyMotionPref();
-  reduceMotion.addEventListener('change', applyMotionPref);
-</script>
 
 </body>
 </html>
