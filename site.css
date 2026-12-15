@@ -1,4 +1,11 @@
 /* Sistema de diseño: ver DESIGN.md. Los azules salen del logo; el blanco es el de la bata y el laboratorio. */
+/* Letras servidas desde el sitio: Google no se entera de quién lo visita */
+@font-face { font-family: 'Alegreya'; font-weight: 400; font-display: swap; src: url('fonts/alegreya-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya'; font-weight: 500; font-display: swap; src: url('fonts/alegreya-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; font-display: swap; src: url('fonts/alegreya-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; font-display: swap; src: url('fonts/alegreya-sans-500.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url('fonts/alegreya-sans-700.woff2') format('woff2'); }
+
 :root {
   --luz: #ffffff;            /* fondo de la página */
   --pared: #eef1f0;          /* único fondo secundario */
@@ -133,6 +140,7 @@ body:not(.en) .lang-en, body.en .lang-es { display: none !important; }
 .voces blockquote { font-family: var(--libro); }
 .voces figure:nth-of-type(1) { grid-column: 1 / 11; }
 .voces figure:nth-of-type(1) blockquote { font-size: clamp(1.75rem, 3.3vw, 3rem); line-height: 1.18; letter-spacing: -0.01em; text-wrap: pretty; }
+.voces figure:nth-of-type(1) p { max-width: none; }
 .voces figure:nth-of-type(2) { grid-column: 3 / 8; }
 .voces figure:nth-of-type(3) { grid-column: 8 / 13; }
 .voces figure:nth-of-type(n+2) blockquote { font-size: 1.375rem; line-height: 1.4; }
